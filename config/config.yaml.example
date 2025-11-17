@@ -1,0 +1,101 @@
+# Configuration file for malware classification project
+# Copy this file to config.yaml and update the paths for your environment
+
+paths:
+  # Base data directory (relative to project root or absolute)
+  # Paths starting with 'data_dir/' in other config values will be resolved relative to this
+  data_dir: "data"
+  
+  # Dataset-specific directories and files for bitdefender dataset
+  # Paths starting with 'data_dir/' are resolved relative to paths.data_dir
+  # Otherwise, paths are relative to project root (unless absolute)
+  datasets:
+    bitdefender:
+      # Directory containing input parquet files with labels
+      input_parquet_dir: "data_dir/bitdefender/initial_input_parquet_files"
+      
+      # Feature parquet file paths
+      # Input file: original features (used for training)
+      features_file: "data_dir/bitdefender/feature_parquet_files/final_best_features_before_trainpy.parquet"
+      
+      # Output file: pruned features (created during training after feature pruning)
+      pruned_features_file: "data_dir/bitdefender/feature_parquet_files/pruned_features_before_trainpy.parquet"
+      
+      # Training results directory
+      training_results_dir: "data_dir/bitdefender/training_results"
+    bodmas:
+      input_parquet_dir: "bodmas/initial_input_parquet_files"
+      features_parquet_dir: "bodmas/feature_parquet_files"
+    malimg:
+      input_parquet_dir: "malimg/initial_input_parquet_files"
+      features_parquet_dir: "malimg/feature_parquet_files"
+  
+  # Samples directory (where unpacked samples are stored)
+  # Can be a single directory or list of directories
+  samples_dir: "samples"
+  
+  # Output directory for models, checkpoints, etc.
+  output_dir: "output"
+
+preprocessing:
+  # Default chunk range for processing
+  chunk_range: "0 to 10"
+  
+  # Checkpoint directory (relative to preprocessing or absolute)
+  checkpoint_dir: "preprocessing/checkpoints"
+  
+  # Number of worker threads for parallel processing
+  max_workers:
+    static_features: 8
+    call_graphs: 8
+    call_graph_metrics: 6
+    graph_building: 4
+  
+  # Samples directories for call graph extraction (list of directories)
+  # Each directory should contain x86/ and x64/ subdirectories with MD5-named samples
+  samples_dirs_to_extract_cg:
+    - "samples"
+  
+  # Output path for call graph features
+  call_graph_features_output: "call_graph_features.parquet"
+
+training:
+  # GPU/CPU settings
+  use_gpu: true
+  
+  # Grid search toggle
+  use_grid_search: false
+  
+  # Model training parameters
+  random_state: 42
+  test_size: 0.2
+  max_cv_splits: 5
+  
+  # Feature filtering
+  confidence_threshold: 70
+  min_support: 20
+  feature_prune_quantile: 0.2
+  outlier_contamination: 0.01
+  zero_variance_threshold: 1e-8  # Threshold for removing zero-variance features
+  
+  # Class filtering thresholds
+  min_samples_per_class: 2  # Minimum samples required to keep a class after outlier removal
+  min_cv_splits: 2  # Minimum CV folds (used as lower bound)
+  
+  # XGBoost parameters
+  xgboost:
+    n_estimators: 300
+    max_depth: 10
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+  
+  # Grid search parameter ranges (used when use_grid_search: true)
+  grid_search:
+    n_estimators: [100, 200, 300, 500]
+    max_depth: [1, 3, 6, 10, 12]
+    learning_rate: [0.1, 0.01]
+    subsample: [0.8, 1.0]
+    colsample_bytree: [0.8, 1.0]
+
+

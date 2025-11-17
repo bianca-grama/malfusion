@@ -1,0 +1,15 @@
+pandas==2.3.3
+pefile==2024.8.26
+numpy==2.3.3
+r2pipe==1.9.6
+scikit-learn==1.7.2
+karateclub==1.2.2
+matplotlib==3.10.6
+seaborn==0.13.2
+xgboost==3.0.5
+pyarrow==21.0.0
+pyyaml==6.0.3
+networkx==3.5
+scipy==1.16.2
+joblib==1.5.2
+capstone==5.0.6
