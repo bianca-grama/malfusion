@@ -281,14 +281,14 @@ if __name__ == "__main__":
         samples_directory = Path(args.samples_dir)
     else:
         samples_dir = cfg.get_path("paths.samples_dir", Path("samples"))
-        packed_subdir = cfg.get("paths.samples_subdirs.packed", "flexo-samples-44")
+        packed_subdir = cfg.get("paths.samples_subdirs.packed", "samples-44")
         samples_directory = samples_dir / packed_subdir
     
     if args.output_dir:
         output_directory = Path(args.output_dir)
     else:
         samples_dir = cfg.get_path("paths.samples_dir", Path("samples"))
-        unpacked_subdir = cfg.get("paths.samples_subdirs.unpacked", "unpacked-flexo-samples-44")
+        unpacked_subdir = cfg.get("paths.samples_subdirs.unpacked", "unpacked-samples-44")
         output_directory = samples_dir / unpacked_subdir
     
     output_directory.mkdir(parents=True, exist_ok=True)

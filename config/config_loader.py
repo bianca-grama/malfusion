@@ -43,7 +43,6 @@ class Config:
             "DATA_DIR": "paths.data_dir",
             "SAMPLES_DIR": "paths.samples_dir",
             "OUTPUT_DIR": "paths.output_dir",
-            "FLEXO_CLIENT": "flexo.client_path",
             "USE_GPU": "training.use_gpu",
         }
         

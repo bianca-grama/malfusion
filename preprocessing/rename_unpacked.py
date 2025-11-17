@@ -65,7 +65,7 @@ def main():
         from config import get_config
         cfg = get_config()
         samples_dir = cfg.get_path("paths.samples_dir", Path("samples"))
-        unpacked_subdir = cfg.get("paths.samples_subdirs.unpacked", "unpacked-flexo-samples-44")
+        unpacked_subdir = cfg.get("paths.samples_subdirs.unpacked", "unpacked-samples-44")
         root_dir = samples_dir / unpacked_subdir
     
     rename_unpacked(root_dir)
