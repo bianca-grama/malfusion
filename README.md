@@ -329,6 +329,7 @@ If GPU training fails, set `training.use_gpu: false` in config:
 
 ## Acknowledgments
 
+- **malflow** for call graph generation (https://github.com/attilamester/malflow)
 - **Radare2** for reverse engineering capabilities and call graph extraction
 - **KarateClub** for graph embedding algorithms (Graph2Vec)
 - **XGBoost** for gradient boosting classification
